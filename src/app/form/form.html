@@ -1,0 +1,723 @@
+<div class="min-h-screen bg-slate-100 py-10 px-4 sm:px-6">
+  <div class="max-w-5xl mx-auto">
+    <!-- Page Header -->
+    <header class="mb-8">
+      <span class="text-sm font-semibold text-indigo-600 uppercase tracking-wider">
+        Career Profile
+      </span>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Build Your Resume</h1>
+
+      <p class="text-slate-500 mt-2">Fill in your information to create your professional CV.</p>
+    </header>
+
+    <!-- Resume Form -->
+    <form [formGroup]="resumeForm" (ngSubmit)="onSubmit()" class="space-y-6">
+      <!-- 01 Personal Information -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="bg-indigo-100 text-indigo-600 p-3 rounded-xl font-bold">01</div>
+
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">Personal Information</h2>
+            <p class="text-sm text-slate-500">Your basic contact information.</p>
+          </div>
+        </div>
+
+        <div formGroupName="personalInfo" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="form-label">First Name *</label>
+            <input formControlName="firstName" placeholder="John" class="form-input" />
+            <p
+              *ngIf="
+                resumeForm.get('personalInfo.firstName')?.touched &&
+                resumeForm.get('personalInfo.firstName')?.invalid
+              "
+              class="text-xs text-red-500 mt-1"
+            >
+              First name is required.
+            </p>
+          </div>
+
+          <div>
+            <label class="form-label">Last Name *</label>
+            <input formControlName="lastName" placeholder="Doe" class="form-input" />
+            <p
+              *ngIf="
+                resumeForm.get('personalInfo.lastName')?.touched &&
+                resumeForm.get('personalInfo.lastName')?.invalid
+              "
+              class="text-xs text-red-500 mt-1"
+            >
+              Last name is required.
+            </p>
+          </div>
+
+          <div>
+            <label class="form-label">Professional Title *</label>
+            <input formControlName="jobTitle" placeholder="Frontend Developer" class="form-input" />
+            <p
+              *ngIf="
+                resumeForm.get('personalInfo.jobTitle')?.touched &&
+                resumeForm.get('personalInfo.jobTitle')?.invalid
+              "
+              class="text-xs text-red-500 mt-1"
+            >
+              Professional title is required.
+            </p>
+          </div>
+
+          <div>
+            <label class="form-label">Email Address *</label>
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="john@example.com"
+              class="form-input"
+            />
+            <p
+              *ngIf="
+                resumeForm.get('personalInfo.email')?.touched &&
+                resumeForm.get('personalInfo.email')?.invalid
+              "
+              class="text-xs text-red-500 mt-1"
+            >
+              Enter a valid email address.
+            </p>
+          </div>
+
+          <div>
+            <label class="form-label">Phone Number</label>
+            <input
+              type="tel"
+              formControlName="phone"
+              placeholder="+20 100 000 0000"
+              class="form-input"
+            />
+          </div>
+
+          <div>
+            <label class="form-label">Address</label>
+            <input formControlName="address" placeholder="Street address" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">City</label>
+            <input formControlName="city" placeholder="Cairo" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Country</label>
+            <input formControlName="country" placeholder="Egypt" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">LinkedIn Profile</label>
+            <input
+              formControlName="linkedIn"
+              placeholder="https://linkedin.com/in/username"
+              class="form-input"
+            />
+          </div>
+
+          <div>
+            <label class="form-label">Portfolio / Website</label>
+            <input
+              formControlName="portfolio"
+              placeholder="https://yourwebsite.com"
+              class="form-input"
+            />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="form-label">GitHub Profile</label>
+            <input
+              formControlName="github"
+              placeholder="https://github.com/username"
+              class="form-input"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Professional Summary -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="mb-6">
+          <h2 class="text-xl font-bold text-slate-800">Professional Summary</h2>
+
+          <p class="text-sm text-slate-500 mt-1">Write a short introduction about yourself.</p>
+        </div>
+
+        <textarea
+          formControlName="summary"
+          rows="5"
+          placeholder="Experienced professional with a passion for..."
+          class="form-input resize-y"
+        ></textarea>
+      </section>
+
+      <!-- 03 Work Experience -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">Work Experience</h2>
+            <p class="text-sm text-slate-500 mt-1">Add your previous employment history.</p>
+          </div>
+
+          <button type="button" (click)="addExperience()" class="btn-secondary">
+            + Add Experience
+          </button>
+        </div>
+
+        <div formArrayName="experience" class="space-y-5">
+          <div
+            *ngFor="let exp of experience.controls; let i = index"
+            [formGroupName]="i"
+            class="border border-slate-200 rounded-xl p-5"
+          >
+            <div class="flex justify-between items-center mb-5">
+              <h3 class="font-semibold text-slate-700">Experience {{ i + 1 }}</h3>
+
+              <button
+                type="button"
+                (click)="removeExperience(i)"
+                class="text-red-500 text-sm hover:text-red-700"
+              >
+                Remove
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="form-label">Company</label>
+                <input formControlName="company" placeholder="Company name" class="form-input" />
+              </div>
+
+              <div>
+                <label class="form-label">Job Position</label>
+                <input
+                  formControlName="position"
+                  placeholder="Software Engineer"
+                  class="form-input"
+                />
+              </div>
+
+              <div>
+                <label class="form-label">Location</label>
+                <input formControlName="location" placeholder="Cairo, Egypt" class="form-input" />
+              </div>
+
+              <div>
+                <label class="form-label">Start Date</label>
+                <input type="month" formControlName="startDate" class="form-input" />
+              </div>
+
+              <div>
+                <label class="form-label">End Date</label>
+                <input type="month" formControlName="endDate" class="form-input" />
+              </div>
+
+              <div class="flex items-center">
+                <input
+                  type="checkbox"
+                  formControlName="current"
+                  [id]="'current-' + i"
+                  class="w-4 h-4 accent-indigo-600"
+                />
+
+                <label [for]="'current-' + i" class="ml-2 text-sm text-slate-600">
+                  I currently work here
+                </label>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="form-label">Job Description</label>
+                <textarea
+                  formControlName="description"
+                  rows="4"
+                  placeholder="Describe your responsibilities and achievements..."
+                  class="form-input resize-y"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 Education -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">Education</h2>
+            <p class="text-sm text-slate-500 mt-1">Add your academic background.</p>
+          </div>
+
+          <button type="button" (click)="addEducation()" class="btn-secondary">
+            + Add Education
+          </button>
+        </div>
+
+        <div formArrayName="education" class="space-y-5">
+          <div
+            *ngFor="let edu of education.controls; let i = index"
+            [formGroupName]="i"
+            class="border border-slate-200 rounded-xl p-5"
+          >
+            <div class="flex justify-between items-center mb-5">
+              <h3 class="font-semibold text-slate-700">Education {{ i + 1 }}</h3>
+
+              <button
+                type="button"
+                (click)="removeEducation(i)"
+                class="text-red-500 text-sm hover:text-red-700"
+              >
+                Remove
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="form-label">Institution</label>
+                <input
+                  formControlName="institution"
+                  placeholder="University name"
+                  class="form-input"
+                />
+              </div>
+
+              <div>
+                <label class="form-label">Degree</label>
+                <input
+                  formControlName="degree"
+                  placeholder="Bachelor's Degree"
+                  class="form-input"
+                />
+              </div>
+
+              <div>
+                <label class="form-label">Field of Study</label>
+                <input formControlName="field" placeholder="Computer Science" class="form-input" />
+              </div>
+
+              <div>
+                <label class="form-label">Grade / GPA</label>
+                <input formControlName="grade" placeholder="3.8 GPA" class="form-input" />
+              </div>
+
+              <div>
+                <label class="form-label">Start Date</label>
+                <input type="month" formControlName="startDate" class="form-input" />
+              </div>
+
+              <div>
+                <label class="form-label">End Date</label>
+                <input type="month" formControlName="endDate" class="form-input" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Skills -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-slate-800 mb-2">Skills</h2>
+
+        <p class="text-sm text-slate-500 mb-5">
+          Add your technical and soft skills, separated by commas.
+        </p>
+
+        <textarea
+          formControlName="skills"
+          rows="4"
+          placeholder="Angular, TypeScript, JavaScript, HTML, CSS, Communication, Teamwork..."
+          class="form-input resize-y"
+        ></textarea>
+      </section>
+
+      <!-- 06 Projects -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">Projects</h2>
+            <p class="text-sm text-slate-500 mt-1">
+              Highlight your personal or professional projects.
+            </p>
+          </div>
+
+          <button type="button" (click)="addProject()" class="btn-secondary">+ Add Project</button>
+        </div>
+
+        <div formArrayName="projects" class="space-y-5">
+          <div
+            *ngFor="let project of projects.controls; let i = index"
+            [formGroupName]="i"
+            class="border border-slate-200 rounded-xl p-5"
+          >
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="font-semibold text-slate-700">Project {{ i + 1 }}</h3>
+
+              <button
+                type="button"
+                (click)="removeProject(i)"
+                class="text-red-500 text-sm hover:text-red-700"
+              >
+                Remove
+              </button>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="form-label">Project Name</label>
+                <input formControlName="name" placeholder="Project name" class="form-input" />
+              </div>
+
+              <div>
+                <label class="form-label">Project Link</label>
+                <input
+                  formControlName="link"
+                  placeholder="https://github.com/username/project"
+                  class="form-input"
+                />
+              </div>
+
+              <div>
+                <label class="form-label">Project Description</label>
+                <textarea
+                  formControlName="description"
+                  rows="3"
+                  placeholder="Describe your project..."
+                  class="form-input resize-y"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 Certifications -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">Certifications</h2>
+            <p class="text-sm text-slate-500 mt-1">
+              Add your professional certificates and training.
+            </p>
+          </div>
+
+          <button type="button" (click)="addCertification()" class="btn-secondary">
+            + Add Certificate
+          </button>
+        </div>
+
+        <div formArrayName="certifications" class="space-y-5">
+          <div
+            *ngFor="let cert of certifications.controls; let i = index"
+            [formGroupName]="i"
+            class="border border-slate-200 rounded-xl p-5"
+          >
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="font-semibold text-slate-700">Certificate {{ i + 1 }}</h3>
+
+              <button
+                type="button"
+                (click)="removeCertification(i)"
+                class="text-red-500 text-sm hover:text-red-700"
+              >
+                Remove
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="form-label">Certificate Name</label>
+                <input formControlName="name" placeholder="Certificate name" class="form-input" />
+              </div>
+
+              <div>
+                <label class="form-label">Issuing Organization</label>
+                <input
+                  formControlName="organization"
+                  placeholder="Issuing organization"
+                  class="form-input"
+                />
+              </div>
+
+              <div>
+                <label class="form-label">Date</label>
+                <input type="month" formControlName="date" class="form-input" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 Languages -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-slate-800 mb-2">Languages</h2>
+
+        <p class="text-sm text-slate-500 mb-5">List your languages and proficiency levels.</p>
+
+        <textarea
+          formControlName="languages"
+          rows="3"
+          placeholder="English - Fluent, Arabic - Native, French - Intermediate"
+          class="form-input resize-y"
+        ></textarea>
+      </section>
+
+      <!-- Form Actions -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-end">
+        <button
+          type="button"
+          (click)="resetForm()"
+          class="px-6 py-3 rounded-xl border border-slate-300 text-slate-600 font-semibold hover:bg-slate-200 transition"
+        >
+          Reset Form
+        </button>
+
+        <button
+          type="submit"
+          class="px-8 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition shadow-lg shadow-indigo-200"
+        >
+          Submit Resume →
+        </button>
+      </div>
+    </form>
+
+    <!-- CV Preview -->
+    <section *ngIf="submittedData as cv" class="mt-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Your CV Preview</h2>
+
+          <p class="text-sm text-slate-500 mt-1">Review your information before downloading.</p>
+        </div>
+
+        <button
+          type="button"
+          (click)="generatePDF()"
+          [disabled]="isGenerating"
+          class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
+        >
+          {{ isGenerating ? 'Generating PDF...' : '↓ Download PDF' }}
+        </button>
+      </div>
+
+      <!--
+        Scroll wrapper: lets the fixed-width A4 sheet scroll sideways on small screens.
+        The shadow lives on this wrapper (outside #resumePreview) so it is not captured in the PDF.
+      -->
+      <div class="overflow-x-auto pb-2">
+        <div class="shadow-lg mx-auto" style="width: 210mm">
+          <!-- Printable CV: fixed A4 width so the PDF capture is identical on every screen -->
+          <div
+            #resumePreview
+            class="bg-white text-black"
+            style="
+              width: 210mm;
+              padding: 14mm;
+              box-sizing: border-box;
+              font-family: Arial, sans-serif;
+            "
+          >
+            <!-- CV Header -->
+            <header class="border-b-2 border-black pb-6 mb-7 break-inside-avoid">
+              <h1 class="text-4xl font-bold text-black uppercase tracking-wide">
+                {{ cv.personalInfo.firstName }}
+                {{ cv.personalInfo.lastName }}
+              </h1>
+
+              <p class="text-lg text-black font-semibold mt-2">
+                {{ cv.personalInfo.jobTitle }}
+              </p>
+
+              <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-black mt-4">
+                <span *ngIf="cv.personalInfo.email">{{ cv.personalInfo.email }}</span>
+                <span *ngIf="cv.personalInfo.phone">{{ cv.personalInfo.phone }}</span>
+                <span *ngIf="cv.personalInfo.address">{{ cv.personalInfo.address }}</span>
+                <span *ngIf="cv.personalInfo.city">{{ cv.personalInfo.city }}</span>
+                <span *ngIf="cv.personalInfo.country">{{ cv.personalInfo.country }}</span>
+              </div>
+
+              <div class="flex flex-wrap gap-4 text-sm mt-3">
+                <a
+                  *ngIf="cv.personalInfo.linkedIn"
+                  [href]="cv.personalInfo.linkedIn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-black underline"
+                >
+                  LinkedIn
+                </a>
+
+                <a
+                  *ngIf="cv.personalInfo.portfolio"
+                  [href]="cv.personalInfo.portfolio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-black underline"
+                >
+                  Portfolio
+                </a>
+
+                <a
+                  *ngIf="cv.personalInfo.github"
+                  [href]="cv.personalInfo.github"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-black underline"
+                >
+                  GitHub
+                </a>
+              </div>
+            </header>
+
+            <!-- Professional Summary (kept together with its heading) -->
+            <section *ngIf="cv.summary" class="mb-7 break-inside-avoid">
+              <h2 class="resume-heading">PROFESSIONAL SUMMARY</h2>
+
+              <p class="text-sm leading-7 text-black whitespace-pre-line">
+                {{ cv.summary }}
+              </p>
+            </section>
+
+            <!--
+              List sections: the section heading is rendered INSIDE the first item,
+              so the PDF never leaves a heading alone at the bottom of a page.
+            -->
+
+            <!-- Work Experience -->
+            <section *ngIf="cv.experience?.length" class="mb-3">
+              <div
+                *ngFor="let exp of cv.experience; let first = first"
+                class="mb-5 break-inside-avoid"
+              >
+                <h2 *ngIf="first" class="resume-heading">WORK EXPERIENCE</h2>
+
+                <div class="flex flex-wrap justify-between gap-2">
+                  <h3 class="font-bold text-black">{{ exp.position }}</h3>
+
+                  <span class="text-sm text-black">
+                    {{ exp.startDate }}
+                    <span *ngIf="exp.startDate || exp.endDate || exp.current"> - </span>
+                    {{ exp.current ? 'Present' : exp.endDate }}
+                  </span>
+                </div>
+
+                <p class="text-sm text-black font-semibold mt-1">
+                  {{ exp.company }}
+                  <span *ngIf="exp.location"> | {{ exp.location }}</span>
+                </p>
+
+                <p
+                  *ngIf="exp.description"
+                  class="text-sm text-black leading-6 mt-2 whitespace-pre-line"
+                >
+                  {{ exp.description }}
+                </p>
+              </div>
+            </section>
+
+            <!-- Education -->
+            <section *ngIf="cv.education?.length" class="mb-3">
+              <div
+                *ngFor="let edu of cv.education; let first = first"
+                class="mb-4 break-inside-avoid"
+              >
+                <h2 *ngIf="first" class="resume-heading">EDUCATION</h2>
+
+                <div class="flex flex-wrap justify-between gap-2">
+                  <h3 class="font-bold text-black">
+                    {{ edu.degree }}
+                    <span *ngIf="edu.field"> - {{ edu.field }}</span>
+                  </h3>
+
+                  <span class="text-sm text-black">
+                    {{ edu.startDate }}
+                    <span *ngIf="edu.startDate || edu.endDate"> - </span>
+                    {{ edu.endDate }}
+                  </span>
+                </div>
+
+                <p class="text-sm text-black font-semibold mt-1">{{ edu.institution }}</p>
+
+                <p *ngIf="edu.grade" class="text-sm text-black mt-1">Grade: {{ edu.grade }}</p>
+              </div>
+            </section>
+
+            <!-- Skills -->
+            <section *ngIf="cv.skills" class="mb-7 break-inside-avoid">
+              <h2 class="resume-heading">SKILLS</h2>
+
+              <div class="flex flex-wrap gap-2">
+                <ng-container *ngFor="let skill of cv.skills.split(',')">
+                  <span
+                    *ngIf="skill.trim()"
+                    class="bg-slate-100 text-black text-sm px-3 py-1 rounded"
+                  >
+                    {{ skill.trim() }}
+                  </span>
+                </ng-container>
+              </div>
+            </section>
+
+            <!-- Projects -->
+            <section *ngIf="cv.projects?.length" class="mb-3">
+              <div
+                *ngFor="let project of cv.projects; let first = first"
+                class="mb-4 break-inside-avoid"
+              >
+                <h2 *ngIf="first" class="resume-heading">PROJECTS</h2>
+
+                <h3 class="font-bold text-black">{{ project.name }}</h3>
+
+                <a
+                  *ngIf="project.link"
+                  [href]="project.link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sm text-black underline"
+                >
+                  {{ project.link }}
+                </a>
+
+                <p
+                  *ngIf="project.description"
+                  class="text-sm text-black leading-6 mt-2 whitespace-pre-line"
+                >
+                  {{ project.description }}
+                </p>
+              </div>
+            </section>
+
+            <!-- Certifications -->
+            <section *ngIf="cv.certifications?.length" class="mb-4">
+              <div
+                *ngFor="let cert of cv.certifications; let first = first"
+                class="mb-3 break-inside-avoid"
+              >
+                <h2 *ngIf="first" class="resume-heading">CERTIFICATIONS</h2>
+
+                <h3 class="font-bold text-black">{{ cert.name }}</h3>
+
+                <p class="text-sm text-black">
+                  {{ cert.organization }}
+                  <span *ngIf="cert.date"> | {{ cert.date }}</span>
+                </p>
+              </div>
+            </section>
+
+            <!-- Languages -->
+            <section *ngIf="cv.languages" class="mb-2 break-inside-avoid">
+              <h2 class="resume-heading">LANGUAGES</h2>
+
+              <p class="text-sm text-black leading-6 whitespace-pre-line">
+                {{ cv.languages }}
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
